@@ -28,7 +28,7 @@ window.LAYOUT = {
     { id:'corridor', name:'복도', en:'Corridor', small:true, rect:[0, 2.0, 10.0, 4.8], rects:[[0, 4.8, 2.64, 7.01]], floor:'floor',
       label:[6.6, 3.4], jump:{ x:4.2, z:3.4, look:[10.0, 3.3] }, card:{ photos:[], desc:'입구에서 교육장까지 이어지는 복도예요. 서쪽 복도 끝 왼쪽(서쪽 벽)에 화장실 문이 있어요.' } },
     { id:'instructor', name:'회의실', en:'Meeting Room', small:true, rect:[4.65, 4.8, 10.0, 8.4], floor:'floor', label:[7.3, 6.6],
-      jump:{ x:5.5, z:6.6, look:[9.8, 6.6] }, card:{ photos:[]'KakaoTalk_20261119_171554627_05.jpg', desc:'복도와 교육장 사이의 회의실이에요.' } },
+      jump:{ x:5.5, z:6.6, look:[9.8, 6.6] }, card:{ photos:['KakaoTalk_20261119_171554627_05.jpg'], desc:'복도와 교육장 사이의 회의실이에요.' } },
     { id:'office', name:'직원 사무실', en:'Staff Office', small:true, noEntry:true, rect:[0, 8.4, 10.0, 17.2], rects:[[0, 7.01, 4.65, 8.4], [2.64, 4.8, 4.65, 7.01]], floor:'floor', label:[5.0, 12.8],
       jump:{ x:5.0, z:12.8, look:[10.0, 12.8] }, card:{ photos:[], desc:'건물 남서쪽 직원 사무실 (출입 불가).' } }
   ],
