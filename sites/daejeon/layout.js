@@ -22,7 +22,7 @@ extensions: [ [-1.1, 8.19, 0, 16.15] ],
   rooms: [
     { id:'classroom', name:'교육장', en:'Education Center', rect:[3.28, 8.19, 20.83, 16.15], rects:[[5.62, 5.30, 20.83, 8.19]], floor:'floor',
       label:[12.4, 11.2], jump:{ x:7.4, z:13.4, look:[19.9, 10.2] },
-      card:{ photos:['KakaoTalk_20261119_134746708.jpg','KakaoTalk_20261119_134746708_01.jpg','KakaoTalk_20261119_134746708_02.jpg',]
+      card:{ photos:['KakaoTalk_20261119_134746708.jpg','KakaoTalk_20261119_134746708_01.jpg','KakaoTalk_20261119_134746708_02.jpg',],
              desc:'대전 교육장(L자 공간). 동쪽 벽 앞에 천장형 전동 스크린과 양옆 유리 화이트보드, 천장 빔프로젝터가 있고, 남쪽은 큰 창문 4개예요. 흰 접이식 책상 4열 × 4개(32석), 메시 등받이 의자. 북서쪽 벽을 따라 정수기 · 제빙기 · 커피머신이 있어요.',
              services:['전동 스크린','빔프로젝터','유리 화이트보드','스피커','냉난방','정수기','제빙기','커피머신'] } },
     { id:'entrance', name:'입구', en:'Entrance', small:true, rect:[0.9, 2.75, 3.28, 5.35], floor:'floor',
