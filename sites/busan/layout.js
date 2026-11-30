@@ -15,7 +15,8 @@ window.LAYOUT = {
               floorPattern: 'tile', floorColor: '#8a7a6b', floorTile: 0.45, ceilingTex: 'acoustic', baseboard: { color: '#3a3533', h: 0.08 } },
   photoDir: 'photos/',
   backdrop: [ { side:'east', dist:12 }, { side:'south', dist:12 } ],   // 동쪽·남쪽 창밖 하늘 + 도시
-
+  extensions: [ [-1.8, 4.3, 0, 7.1] ],
+   
   rooms: [
     { id:'classroom', name:'교육장', en:'Education Center', rect:[10.0, 2.0, 25.0, 17.2], floor:'floor',
       label:[13.8, 9.5], jump:{ x:23.6, z:15.8, look:[10.0, 9.0] },
@@ -29,7 +30,8 @@ window.LAYOUT = {
       label:[6.6, 3.4], jump:{ x:4.2, z:3.4, look:[10.0, 3.3] }, card:{ photos:[], desc:'입구에서 교육장까지 이어지는 복도예요. 서쪽 복도 끝 왼쪽(서쪽 벽)에 화장실 문이 있어요.' } },
     { id:'instructor', name:'회의실', en:'Meeting Room', small:true, rect:[4.65, 4.8, 10.0, 8.4], floor:'floor', label:[7.3, 6.6],
       jump:{ x:5.5, z:6.6, look:[9.8, 6.6] }, card:{ photos:['KakaoTalk_20261119_171554627_05.jpg'], desc:'복도와 교육장 사이의 회의실이에요.' } },
-    { id:'office', name:'직원 사무실', en:'Staff Office', small:true, noEntry:true, rect:[0, 8.4, 10.0, 17.2], rects:[[0, 7.01, 4.65, 8.4], [2.64, 4.8, 4.65, 7.01]], floor:'floor', label:[5.0, 12.8],
+    {     { id:'restroom', name:'화장실', en:'Restroom', small:true, rect:[-1.8, 4.3, 0, 7.1], floor:'floor', label:[-0.9, 5.7], jump:{ x:-0.7, z:5.7, look:[-1.8, 5.7] }, card:{ photos:[], desc:'입구 서쪽 통로 안쪽의 남·여 화장실이에요. 오른쪽이 남자 화장실, 왼쪽이 여자 화장실이에요.' } },
+     id:'office', name:'직원 사무실', en:'Staff Office', small:true, noEntry:true, rect:[0, 8.4, 10.0, 17.2], rects:[[0, 7.01, 4.65, 8.4], [2.64, 4.8, 4.65, 7.01]], floor:'floor', label:[5.0, 12.8],
       jump:{ x:5.0, z:12.8, look:[10.0, 12.8] }, card:{ photos:[], desc:'건물 남서쪽 직원 사무실 (출입 불가).' } }
   ],
 
@@ -44,7 +46,10 @@ window.LAYOUT = {
   walls: [
     // 바깥벽
     { from:[0, 0], to:[25.0, 0], type:'solid', outer:true },
-    { from:[0, 0], to:[0, 17.2], type:'solid', outer:true },   // 서쪽 벽: 화장실 문(표시) = furniture restroom
+       { from:[0, 0], to:[0, 17.2], type:'solid', outer:true, openings:[ { at:5.0, width:1.4 } ] },
+       { from:[-1.8, 4.3], to:[-1.8, 7.1], type:'solid', outer:true },
+       { from:[-1.8, 4.3], to:[0, 4.3], type:'solid', outer:true },
+       { from:[-1.8, 7.1], to:[0, 7.1], type:'solid', outer:true },  
     // 동쪽 · 남쪽: 연속 창(사진: 흰 스팬드럴 + 작은 젖힘창 띠 + 큰 고정창, 회색 알루미늄)
     { from:[25.0, 2.0], to:[25.0, 17.2], type:'window', outer:true, style:'curtain', bay:1.5 },
     // 남쪽: 사용자 표시(초록 박스) — 기둥 동쪽에 통창 2칸만, 나머지는 흰 벽
@@ -150,7 +155,8 @@ window.LAYOUT = {
 
     /* --- 입구 앞 홀(추정): 엘리베이터 / 서쪽 복도 끝 화장실 --- */
     { type:'elevator', x:3.73, z:0.06, rot:180, floor:9 },        // 출입구 앞 엘리베이터 홀(추정)
-    { type:'restroom', x:0.27, z:5.9, rot:-90 },                 // 화장실 문(서쪽 벽, 사용자 표시) — 닫힌 문 + 표시
+       { type:'restroom', x:-0.9, z:4.44, rot:180, kind:'m', text:'남자 화장실', w:0.9 },
+       { type:'restroom', x:-0.9, z:6.96, rot:0, kind:'f', text:'여자 화장실', w:0.9 },  
 
     /* --- 북쪽 복도(사진): 북쪽 벽 TV · 테이블, 남쪽 벽 금색 사인 --- */
     { type:'mobileTv', x:7.6, z:2.3, rot:180 },                                   // 이동형 TV(약 55형, 검정 스탠드)
