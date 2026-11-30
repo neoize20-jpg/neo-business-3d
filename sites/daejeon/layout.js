@@ -14,7 +14,7 @@
 window.LAYOUT = {
   building: { name: '대전 교육장', width: 31.36, depth: 16.15, ceiling: 3.0, eye: 1.6, wall: { exterior: 0.24, interior: 0.14, thick: 0.30 },
               floorColor: '#c8c2b5', ceilingTex: 'acoustic', baseboard: { color: '#8f9296', h: 0.08 } },
-  photoDir: 'sites/daejeon/photos/',
+  photoDir: 'photos/',
 extensions: [ [-1.1, 8.19, 0, 16.15] ],
   // (11/19 사용자 도면) 건물 윗부분 서쪽 벽은 x3.28 — 그 바깥(x0–3.28, z0–8.19)은 건물 밖. 엘리베이터 앞 얕은 승강장만 걸을 수 있음
   backdrop: [ { side:'south', dist:9 } ],   // 남쪽 창밖 하늘 + 도시
