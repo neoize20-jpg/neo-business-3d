@@ -82,7 +82,7 @@ extensions: [ [-1.1, 8.19, 0, 16.15] ],
       openings:[ { at:3.60, width:1.80, door:'glass', double:true, frame:'white', casing:0.08 } ] },
     // 아랫부분 서쪽(뒤) 벽 — 실제 사진, 책상에서 보면 왼→오른쪽(남→북):
     //   흰 솔리드 문틀 + 흰 문(0.9×2.1, 반투명 비전창, 레버) + 위 유리 채광창(천장까지) → 반투명 유리 파티션 5칸(0.8m, 가는 흰 멀리언, 문 없음) → 흰 벽 1.2m
-    { from:[3.28, 14.09], to:[3.28, 16.15], type:'solid', openings:[{ at:14.25, width:0.9, door:'wood', vision:'panel', transom:true, casing:0.14, frame:'white', hinge:'start', swing:88 }] },
+    { from:[3.28, 14.09], to:[3.28, 16.15], type:'solid', openings:[{ at:14.25, width:0.9, door:'wood', vision:'panel', transom:true, casing:0.14, frame:'white', hinge:'start', swing-:88 }] },
     { from:[3.28, 9.39], to:[3.28, 14.09], type:'glass', style:'frost', bay:0.94, switchAt:13.7, switchSide:1 },
     { from:[3.28, 8.19], to:[3.28, 9.39], type:'solid' },
     // 동쪽 벽 + 동쪽 복도 문 (px y200–222) — 복도 쪽으로 열림
@@ -192,7 +192,8 @@ extensions: [ [-1.1, 8.19, 0, 16.15] ],
     { type:'exitSign', x:4.425, z:8.28, y:2.2, rot:180 },   // 출입문 위 비상구 유도등(교육장 쪽)
 
     /* --- 남쪽 창 사이 벽의 작은 파란 표지판 --- */
-
+    { type:'standAc', x:4.24, z:15.82, rot:0 },
+     
     /* --- 비상구 유도등 + 소화기 (안내도) --- */
     { type:'exitSign', x:18.9, z:0.14, y:2.2, rot:180 },        // 북쪽 복도
    { type:'extinguisher', x:3.52, z:6.45 },
