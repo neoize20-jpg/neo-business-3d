@@ -1508,7 +1508,14 @@ function slats(o) {   // from → to 선을 따라 세로 우드 루버
   if (o.thick) box(horiz ? Math.abs(bx - ax) + 0.1 : 0.08, 0.04, horiz ? 0.08 : Math.abs(bz - az) + 0.1, M.oak, (ax + bx) / 2, h, (az + bz) / 2, g);
   g.userData.noBlob = true; return g;
 }
-const BUILDERS = { avCabinet, stage, podium, block, chair, stool, armchair, cube, roundTable, plant, desk, deskPair, tableSet, whiteboard, screen, ceilingScreen, speaker, island, clock: wallClock, exitSign, heater, tvStand, tvWall, signStand, bench, cabinet, barCounter, purifier, stanchion, mat, booth, pantry, zzPlant, coffeeCabinet, coffeeCorner, standFan, bin, ledClock, shellChair, nestChair, trainingTable, cafeTable, mobileTv, waterDispenser, goldSign, plainDoor, stairsDoor, fireCabinet, tactile, hangSign, pictoPlate, okSlats, wallPlate, extinguisher, elevator, restroom };
+function standAc(g) {
+   box(0.56, 1.82, 0.34, plain(0xf3f4f2), 0, 0, 0, g);
+box(0.46, 0.34, 0.02, plain(0x1b1d20), 0, 1.38, -0.165, g);
+for (let i = 0; i < 6; i++) box(0.44, 0.015, 0.015, plain(0x3a3d42), 0, 1.42 + i * 0.05, -0.175, g);
+box(0.42, 0.14, 0.01, plain(0xe5e7eb), 0, 1.18, -0.168, g);
+for (let i = 0; i < 11; i++) box(0.48, 0.025, 0.015, plain(0xd9dce0), 0, 0.16 + i * 0.088, -0.17, g);
+}
+const BUILDERS = { avCabinet, stage, podium, block, chair, stool, armchair, cube, roundTable, plant, desk, deskPair, tableSet, whiteboard, screen, ceilingScreen, speaker, island, clock: wallClock, exitSign, heater, tvStand, tvWall, signStand, bench, cabinet, barCounter, purifier, stanchion, mat, booth, pantry, zzPlant, coffeeCabinet, coffeeCorner, standFan, bin, ledClock, shellChair, nestChair, trainingTable, cafeTable, mobileTv, waterDispenser, goldSign, plainDoor, stairsDoor, fireCabinet, tactile, hangSign, pictoPlate, okSlats, wallPlate, extinguisher, elevator, restroom, standAc };
 const NOBLOB = new Set(['clock', 'exitSign', 'stage', 'whiteboard', 'screen', 'ceilingScreen', 'tvWall', 'mat', 'slats', 'booth']);
 const blobs = [];
 function place(o, parent = root) {
