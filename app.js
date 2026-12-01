@@ -819,16 +819,28 @@ function plainDoor(g, o) {   // 닫힌 흰 문(공용 복도 관리실 등, 장�
     g.userData.noCollide = true; g.userData.noBlob = true;
     return;
   }
-if (o && o.woodDoor) {
-const w = o.w || 0.90;
-box(w + 0.12, 2.16, 0.05, plain(0x6e4b2c), 0, 0, -0.015, g);
-box(w, 2.10, 0.04, plain(0xb29c86), 0, 0, -0.03, g);
-box(0.18, 0.24, 0.005, M.white, 0, 1.56, -0.052, g);
-const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 12), new THREE.MeshStandardMaterial({ color: 0xcfd4d9, metalness: 0.85, roughness: 0.22 }));
-knob.position.set(w / 2 - 0.11, 0.96, -0.065); g.add(knob);
-g.userData.noCollide = true; g.userData.noBlob = true;
-return;
-}
+  if (o && o.woodDoor) {
+    const w = o.w || 0.92;
+    box(w + 0.12, 2.16, 0.05, plain(0xa06e3e), 0, 0, -0.015, g);
+    const wc = document.createElement('canvas'); wc.width = 256; wc.height = 512; const wk = wc.getContext('2d');
+    wk.fillStyle = '#9a8c74'; wk.fillRect(0, 0, 256, 512);
+    for (let i = 0; i < 90; i++) { wk.fillStyle = i % 2 ? 'rgba(70,56,40,0.08)' : 'rgba(220,208,185,0.07)'; wk.fillRect((i * 19) % 256, 0, 2 + (i % 3), 512); }
+    const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
+    const dm = new THREE.MeshStandardMaterial({ map: wt, roughness: 0.72, metalness: 0.05 });
+    box(w, 2.10, 0.04, dm, 0, 0, -0.03, g);
+    const sc = document.createElement('canvas'); sc.width = 256; sc.height = 160; const sk = sc.getContext('2d');
+    sk.fillStyle = '#f2f2f0'; sk.fillRect(0, 0, 256, 76);
+    sk.fillStyle = '#b42328'; sk.fillRect(0, 76, 256, 84);
+    sk.fillStyle = '#b42328'; sk.font = 'bold 42px Pretendard, sans-serif'; sk.fillText('Secret', 18, 52);
+    sk.fillStyle = '#ffffff'; sk.font = 'bold 20px Pretendard, sans-serif'; sk.fillText("Don't open the door", 14, 126);
+    const st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace;
+    const sp = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.15), new THREE.MeshBasicMaterial({ map: st }));
+    sp.position.set(0, 1.58, -0.052); sp.rotation.y = Math.PI; sp.userData.keep = true; g.add(sp);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 12), new THREE.MeshStandardMaterial({ color: 0xcfd4d9, metalness: 0.85, roughness: 0.22 }));
+    knob.position.set(w / 2 - 0.11, 0.96, -0.065); g.add(knob);
+    g.userData.noCollide = true; g.userData.noBlob = true;
+    return;
+  }
   box((o.w || 0.9) + 0.1, 2.15, 0.05, M.steel || M.metal, 0, 0, -0.01, g); box(o.w || 0.9, 2.1, 0.05, plain(0xf3f2ef), 0, 0, -0.03, g); box(0.02, 0.14, 0.04, M.metal, (o.w || 0.9) / 2 - 0.1, 0.95, -0.07, g);
   g.userData.noCollide = true; g.userData.noBlob = true;
 }
