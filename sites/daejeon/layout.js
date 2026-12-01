@@ -202,7 +202,9 @@ extensions: [ [-1.1, 8.19, 0, 16.15] ],
     { type:'extinguisher', x:3.02, z:15.88 },          // 회의실 남서쪽
     { type:'plainDoor', x:-0.84, z:14.95, rot:-90, w:0.92, woodDoor:true },
     { type:'ledClock', x:-0.84, z:13.95, y:2.12, rot:-90, style:'white3d' },
-     { type:'island', x:1.09, z:13.4, len:3.4, dd:0.55, perSide:4, chairStyle:'shell', basket:false, tents:false, rot:0 },
+     { type:'deskPair', x:0.445, z:11.43, w:2.8, d:0.55, chairs:3, casters:true, style:'training', chairStyle:'shell', rot:-90 },
+     { type:'deskPair', x:0.995, z:11.43, w:2.8, d:0.55, chairs:3, casters:true, style:'training', chairStyle:'shell', rot:90 },
+     { type:'deskPair', x:0.72, z:9.75, w:1.4, d:0.55, chairs:2, casters:true, style:'training', chairStyle:'shell', rot:180 },
     /* --- 엘리베이터 승강장(입구 바로 바깥): 엘리베이터 + 옆 비상구 표시, 북쪽 화장실 --- */
     { type:'elevator', x:0.96, z:3.98, rot:-90 },
     { type:'exitSign', x:0.97, z:5.08, y:2.2, rot:-90 },
