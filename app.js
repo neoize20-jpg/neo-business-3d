@@ -2054,10 +2054,11 @@ function updateTip(now) {
   if (!EQUIP.length || now - tipLast < 90 || flight) return; tipLast = now;
   const locked = isLocked(); let sx, sy;
   if (locked) { sx = innerWidth / 2; sy = innerHeight / 2; } else if (tipMouse) { [sx, sy] = tipMouse; } else { tipEl.classList.remove('on'); tipCur = null; return; }
-  tipNdc.set(sx / innerWidth * 2 - 1, -(sy / innerHeight) * 2 + 1); tipRay.setFromCamera(tipNdc, camera); tipRay.far = 9;
+  tipNdc.set(sx / innerWidth * 2 - 1, -(sy / innerHeight) * 2 + 1); tipRay.setFromCamera(tipNdc, camera); tipRay.far = mode === "orbit" ? 120 : 9;
   const hits = tipRay.intersectObject(root, true); let e = null;
   for (const h of hits) {
     if (h.object.isSprite || h.object.userData.noPick || !visibleUp(h.object)) continue;
+    if (cutOn && h.point.y > CUT_Y) continue;   // 3D 보기에서 잘려 안 보이는 윗부분은 건너뜀
     let id;for(let p=h.object;p;p=p.parent)if(p.userData.equipmentId){id=p.userData.equipmentId;break;}
     e=id?EQUIP.find(v=>v.id===id):findEquip(h.point);if(id&&e)tipBox=e.bx[0];break;
   }
